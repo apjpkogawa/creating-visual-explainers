@@ -16,7 +16,10 @@ jobs:
           node-version: '20'
 
       - name: Deploy to surge.sh
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+          SURGE_LOGIN: ${{ secrets.SURGE_LOGIN }}
         run: |
           mkdir -p deploy-tmp
           cp mobile-deploy/diagram.html deploy-tmp/index.html
-          npx surge deploy-tmp --domain diagram-mobile.surge.sh --token ${{ secrets.SURGE_TOKEN }}
+          npx surge deploy-tmp --domain diagram-mobile.surge.sh
